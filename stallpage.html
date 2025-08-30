@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RocketAir - Hackatopia</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cursor.css">
+    <link rel="icon" type="image/png" href="icons8-rocket-16.png">
+    <style>
+        /* This CSS is added to fix the layout of the services section. */
+        /* It creates a responsive grid that automatically wraps items. */
+        .services-grid {
+            display: grid;
+            /* Drastically reduced minmax value to fit more items on one line */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            /* Reduced the gap between cards */
+            gap: 1rem;
+        }
+
+        /* Adjustments for the service cards */
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            /* Reduced padding to make the cards smaller */
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            background-color: rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #00e5ff; /* A neon-like color for the hover effect */
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Timeline Section Styling */
+        #timeline {
+            position: relative;
+            padding: 4rem 0;
+        }
+
+        .timeline-events {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            padding: 0 5%;
+        }
+
+        .timeline-events::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #00e5ff, #ff00ea, #ffdd1e);
+            transform: translateY(-50%);
+        }
+
+        .timeline-event {
+            position: relative;
+            width: 15%; /* Ensures a consistent number of cards per row */
+            text-align: center;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+        }
+        
+        .timeline-event:hover {
+            transform: translateY(-10px);
+        }
+
+        .timeline-event:nth-child(odd) {
+            margin-top: 100px;
+        }
+
+        .timeline-event:nth-child(even) {
+            margin-bottom: 100px;
+        }
+
+        .timeline-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #00e5ff;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-event:nth-child(odd) .timeline-point {
+            top: -12px;
+        }
+        
+        .timeline-event:nth-child(even) .timeline-point {
+            bottom: -12px;
+        }
+
+        .event-date {
+            font-weight: bold;
+            color: #00e5ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-description {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Mobile Responsive adjustments */
+        @media (max-width: 768px) {
+            .timeline-events {
+                flex-direction: column;
+                align-items: center;
+            }
+            .timeline-events::before {
+                width: 2px;
+                height: 100%;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .timeline-event {
+                width: 80%;
+                margin: 2rem 0;
+            }
+            .timeline-event:nth-child(odd),
+            .timeline-event:nth-child(even) {
+                margin-top: 2rem;
+                margin-bottom: 2rem;
+            }
+            .timeline-point {
+                left: 50%;
+                transform: translateX(-50%);
+                top: -12px;
+            }
+        }
+        
+        /* Animation CSS */
+        .hero-title, .hero-subtitle {
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+        .hero-title span, .hero-subtitle span {
+            display: inline-block;
+            transform: translateY(100px) rotate(30deg);
+            opacity: 0;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 1s ease-out;
+        }
+        .loaded .hero-title, .loaded .hero-subtitle {
+            opacity: 1;
+        }
+        .loaded .hero-title span {
+            opacity: 1;
+            transform: translateY(0) rotate(0);
+        }
+        .loaded .hero-subtitle span {
+            opacity: 1;
+            transform: translateY(0) rotate(0);
+        }
+
+        /* MODIFIED FOR STRETCHING */
+        .hero-title {
+            font-size: 15vw; /* Adjust as needed */
+            white-space: nowrap; 
+            text-align: center; /* Center the text for better stretching effect */
+        }
+        
+        .hero-title span {
+            /* This ensures the initial random position doesn't break the layout */
+            transform-origin: center bottom;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="loading-logo">
+            <span class="logo-neon">Hackatopia</span>
+            
+        </div>
+    </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    
+    
+    <main>
+        <section id="hero" class="hero">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-left">
+                        <h1 class="hero-title">
+                            </h1>
+                    </div>
+                    <div class="hero-right">
+                        <div class="gradient-line"></div>
+                        <h2 class="hero-subtitle">
+                            </h2>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+   
+            </div>
+        </section>
+    </main>
+
+    <script src="js/cursor.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.querySelector('.loading-screen');
+            const body = document.body;
+            
+            // Function to wrap each letter in a span with a delay
+            function wrapLetters(element, text, initialDelay) {
+                element.textContent = '';
+                element.style.opacity = '1';
+                text.split('').forEach((char, index) => {
+                    const span = document.createElement('span');
+                    span.textContent = char;
+                    // Randomize the initial position for a more natural fly-in
+                    const randomX = (Math.random() - 0.5) * 500;
+                    const randomY = (Math.random() - 0.5) * 500;
+                    const randomRotation = (Math.random() - 0.5) * 720; // Random rotation
+                    span.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotation}deg)`;
+                    span.style.opacity = '0';
+                    span.style.transition = `transform 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 1.5s ease-out`;
+                    span.style.transitionDelay = `${initialDelay + index * 0.08}s`;
+                    element.appendChild(span);
+                });
+            }
+
+            // Animate the loading screen fade-out
+            setTimeout(() => {
+                loadingScreen.style.transition = 'opacity 0.5s ease-out';
+                loadingScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    body.style.overflow = 'auto'; // Re-enable scrolling
+                    body.classList.add('loaded'); // Add class to trigger animations
+                    
+                    // Start the animations sequentially
+                    const heroTitle = document.querySelector('.hero-title');
+                    const heroSubtitle = document.querySelector('.hero-subtitle');
+
+                    // Hackatopia flies in first
+                    wrapLetters(heroTitle, 'Hackatopia', 0);
+
+                    // 2025 flies in after a delay
+                    setTimeout(() => {
+                        wrapLetters(heroSubtitle, '2025', 0);
+                    }, 1000); // Wait 1 second after "Hackatopia" begins
+                    
+                }, 500); // Wait for the fade-out
+            }, 1000); // Display loading screen for 1 second
+        });
+    </script>
+</body>
+</html>
